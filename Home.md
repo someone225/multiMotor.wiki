@@ -40,7 +40,7 @@ return `0` otherwise
 
 ### driveSingle
 
-`driveSingle (_char_ dir, _int_ id, _float_ power)`
+`driveSingle (_String_ dir, _int_ id, _float_ power)`
 
 _applies power to a single channel motor_
 
@@ -87,7 +87,7 @@ returns `1` if a dual channel motor has been initialized successfully
 
 ### driveDual
 
-`driveDual (_char_ dir, _float_ power)`
+`driveDual (_String_ dir, _float_ power)`
 
 _applies power to a dual channel motor_
 

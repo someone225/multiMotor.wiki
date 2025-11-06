@@ -45,7 +45,7 @@ return `0` otherwise
 
 ### driveSingle
 
-`driveSingle (_String_ dir, _int_ id, _float_ power)`
+`driveSingle (_int_ id, _float_ power)`
 
 _applies power to a single channel motor_
 
@@ -90,24 +90,12 @@ returns `1` if a dual channel motor has been initialized successfully
 
 ### driveDual
 
-`driveDual (_float_ power)`
+`driveDual (_float_ power, _float_ ocWattage)`
 
 _applies power to a dual channel motor_
 
-**dir** - the direction of desired rotation, accepts "FORWARDS" or "REVERSE"
-
 **power** - the amount of power applied to the motor, accepts scalar values between -100 and 100
-
-returns `1` if the motor has been powered successfully
-
-### overclock
-
-`overclock (_float_ ocWattage)`
-
-_overclocks a dual channel motor. Will not overclock if target value is above initialized overclock max wattage_
 
 **ocWattage** - the target overclock wattage
 
-returns `1` if overclock has been successfully applied
-
-returns `0` otherwise
+returns `1` if the motor has been powered successfully

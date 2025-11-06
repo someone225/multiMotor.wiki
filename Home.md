@@ -2,15 +2,20 @@
 
 **multiMotor is an Arduino zip library built to facilitate the management of dc motors interfacing with a l293n motor driver**
 
-**multiMotor currently only supports 12V motors, but compatibility range may increase in future updates**
 
 ***
 
-### Declaring a new multiMotor class:
+## The Constructor
 
-A multiMotor class can be declared by calling the function `multiMotor` with a name
+### multiMotor:
 
-Example: `motor multiMotor` declares a new `multiMotor` class with the name `motor`
+`multiMotor (_float_ voltage)`
+
+_initializes a new multiMotor class_
+
+**voltage** - sets the nominal voltage for the motor. This should be its operational voltage. The actual measured voltage may deviate from this nominal depending on load
+
+does not return any value. This function's purpose is to build a multiMotor class for all other functions to use
 
 
 ***

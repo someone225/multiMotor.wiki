@@ -1,0 +1,109 @@
+# **multiMotor library wiki:**
+
+**multiMotor is an Arduino zip library built to facilitate the management of dc motors interfacing with a l293n motor driver**
+
+**multiMotor currently only supports 12V motors, but compatibility range may increase in future updates**
+
+***
+
+### Declaring a new multiMotor class:
+
+A multiMotor class can be declared by calling the function `multiMotor` with a name
+
+Example: `motor multiMotor` declares a new `multiMotor` class with the name `motor`
+
+
+***
+## Functions for single channel motors:
+
+The supported setup for single channel motors is shown below:
+
+<img width="386" height="328" alt="Screenshot 2025-11-06 041157" src="https://github.com/user-attachments/assets/6df3e004-6150-4f38-99df-105b4628426f" />
+
+a single motor controller cannot have more than 2 single channel motors
+
+### initSingle
+
+`initSingle (_int_ ctr1, _int_ ctr2, _int_ id, _int_ pwm)`
+
+_initializes pin configuration for a single-channel motor_
+
+**ctr1, ctr2** - the arduino digital pins connected to in1/in3 or in2/in4 on the motor driver depending on which channel is configured
+
+**id** - the channel that the motor is being initialized onto
+
+**pwm** - the arduino pwm digital pin connected to enA/enB on the motor driver depending on which channel the motor is set to
+
+returns an integer, `1` or `2`,  representing the channel number of the initialized motor if initialization is successful
+
+return `0` otherwise
+
+### driveSingle
+
+`driveSingle (_char_ dir, _int_ id, _float_ power)`
+
+_applies power to a single channel motor_
+
+**dir** - the direction of desired rotation, accepts "FORWARDS" or "REVERSE"
+
+**id** - the channel of an initialized motor 
+
+**power** - the amount of power applied to the motor, accepts scalar values between 0 and 100
+
+returns an integer, `1` or `2`,  representing the channel number of the motor if it has been successfully powered
+
+returns `0` otherwise
+
+***
+## Functions for dual channel motors:
+
+A dual channel motor involves connecting both output channels of the l293n driver to a single motor.
+
+This configuration allows for overclocking of motors past the single-channel supply limit of 600-1200mA
+
+The supported configuration for dual channel motors is as follows: 
+
+<img width="520" height="545" alt="Screenshot 2025-11-06 042943" src="https://github.com/user-attachments/assets/5165b6e7-9159-4dea-a34f-10372dbe85b1" />
+
+It is **highly recommended** to remove the 5v power supply jumper on the l293n and instead provide a 5v isolated power source through the 5v pin to avoid overloading the motor driver
+
+It is **REQUIRED** that the VCC and GND lines for both channels are inline with each other. A short circuit will occur otherwise
+
+a single motor driver cannot have more than 1 dual channel motor
+
+### initDual
+
+`initDual (_int_ ctr1, _int_ ctr2, _int_ ctr3, _int_ ctr4, _int_ pwmA, _int_ pwmB, _float_ ocMaxWattage)`
+
+_initializes a dual-channel motor_
+
+**ctr1, ctr2, ctr3, ctr4** - the arduino digital pins connected to in1, in2, in3, in4 on the driver board, respectively
+
+**pwmA, pwmB** - the arduino pwm digital pins connected to enA and enB on the driver board, respectively
+
+**ocMaxWattage** - the maximum wattage limit allowable to overclock to
+
+returns `1` if a dual channel motor has been initialized successfully
+
+### driveDual
+
+`driveDual (_char_ dir, _float_ power)`
+
+_applies power to a dual channel motor_
+
+**dir** - the direction of desired rotation, accepts "FORWARDS" or "REVERSE"
+
+**power** - the amount of power applied to the motor, accepts scalar values between 0 and 100
+
+returns `1` if the motor has been powered successfully
+
+### overclock
+
+`overclock (_float_ ocWattage)`
+
+_overclocks a dual channel motor. Will not overclock if target value is above initialized overclock max wattage_
+
+**ocWattage** - the target overclock wattage
+
+returns `1` if overclock has been successfully applied
+returns `0` otherwise

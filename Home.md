@@ -106,4 +106,5 @@ _overclocks a dual channel motor. Will not overclock if target value is above in
 **ocWattage** - the target overclock wattage
 
 returns `1` if overclock has been successfully applied
+
 returns `0` otherwise

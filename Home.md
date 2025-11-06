@@ -49,11 +49,9 @@ return `0` otherwise
 
 _applies power to a single channel motor_
 
-**dir** - the direction of desired rotation, accepts "FORWARDS" or "REVERSE"
-
 **id** - the channel of an initialized motor 
 
-**power** - the amount of power applied to the motor, accepts scalar values between 0 and 100
+**power** - the amount of power applied to the motor, accepts scalar values between -100 and 100 
 
 returns an integer, `1` or `2`,  representing the channel number of the motor if it has been successfully powered
 
@@ -92,13 +90,13 @@ returns `1` if a dual channel motor has been initialized successfully
 
 ### driveDual
 
-`driveDual (_String_ dir, _float_ power)`
+`driveDual (_float_ power)`
 
 _applies power to a dual channel motor_
 
 **dir** - the direction of desired rotation, accepts "FORWARDS" or "REVERSE"
 
-**power** - the amount of power applied to the motor, accepts scalar values between 0 and 100
+**power** - the amount of power applied to the motor, accepts scalar values between -100 and 100
 
 returns `1` if the motor has been powered successfully
 

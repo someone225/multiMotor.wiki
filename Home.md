@@ -70,7 +70,7 @@ The supported configuration for dual channel motors is as follows:
 
 It is **highly recommended** to remove the 5v power supply jumper on the l293n and instead provide a 5v isolated power source through the 5v pin to avoid overloading the motor driver
 
-It is **REQUIRED** that the VCC and GND lines for both channels are inline with each other. A short circuit will occur otherwise
+Please take note to correctly wire both channels to prevent a short circuit from occurring. 
 
 You should also cool the motor controller. This configuration is not technically supported by the hardware but this library makes it possible. However, this will cause a lot of back-feeding into the driver as the motor driver itself is exploited to capacitate the voltage differences between both channels for synchronization. If the motor controller does overheat in this state, it can cause the motor to cease operations.
 
